@@ -1,0 +1,137 @@
+.surprise {
+  text-align: center;
+}
+
+.surprise-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.surprise-teaser {
+  color: var(--color-blush);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-style: italic;
+}
+
+.surprise-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: surprise-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.surprise-heart {
+  color: var(--color-rose);
+  font-size: clamp(5rem, 20vw, 9rem);
+  line-height: 1;
+  text-shadow: 0 0 50px rgba(232, 113, 141, 0.8);
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+.surprise-reveal h2 {
+  color: var(--color-blush);
+  font-size: clamp(2.75rem, 10vw, 6rem);
+  outline: none;
+}
+
+.surprise-message {
+  max-width: 36rem;
+  color: var(--color-text-muted);
+  font-size: 1.15rem;
+}
+
+.surprise-names {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  overflow-wrap: anywhere;
+}
+
+.surprise-names span {
+  color: var(--color-gold);
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.surprise-button {
+  padding: 0.9rem 2.25rem;
+  background: rgba(232, 113, 141, 0.18);
+  border: 1px solid var(--color-rose);
+  border-radius: 999px;
+  box-shadow: var(--glow-rose);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.surprise-button:hover {
+  background: rgba(232, 113, 141, 0.35);
+  box-shadow: 0 0 50px rgba(232, 113, 141, 0.55);
+}
+
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.celebration span {
+  position: absolute;
+  top: -10%;
+  opacity: 0;
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes surprise-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heartbeat {
+  15%,
+  45% {
+    transform: scale(1.12);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), 115vh) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration {
+    display: none;
+  }
+
+  .surprise-reveal,
+  .surprise-heart {
+    animation: none;
+  }
+}

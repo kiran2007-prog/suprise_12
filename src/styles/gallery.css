@@ -1,0 +1,136 @@
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+  list-style: none;
+}
+
+.memory-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0.9rem 0.9rem 1.25rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  text-align: center;
+  transition: transform 0.5s, box-shadow 0.5s, border-color 0.5s;
+}
+
+.memory-card:hover,
+.memory-card:focus-visible {
+  transform: translateY(-8px);
+  border-color: rgba(232, 113, 141, 0.5);
+  box-shadow: var(--glow-rose);
+}
+
+.memory-frame {
+  display: block;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.memory-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.8s;
+}
+
+.memory-image.photo-placeholder {
+  display: grid;
+}
+
+.memory-card:hover .memory-image {
+  transform: scale(1.06);
+}
+
+.memory-date {
+  display: block;
+  color: var(--color-gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.memory-caption {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  width: min(92vw, 520px);
+  max-height: 94svh;
+  margin: auto;
+  padding: 1rem;
+  background: var(--color-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(10, 3, 8, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-content {
+  animation: zoom-in 0.5s ease;
+}
+
+.lightbox .memory-image {
+  max-height: 62svh;
+  margin-bottom: 0.75rem;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.lightbox-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.lightbox-controls button {
+  width: 44px;
+  height: 44px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-content {
+    animation: none;
+  }
+
+  .memory-card,
+  .memory-image {
+    transition: none;
+  }
+}

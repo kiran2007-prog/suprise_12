@@ -1,0 +1,138 @@
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+  margin-top: 4rem;
+  list-style: none;
+}
+
+.reason-item {
+  position: relative;
+  perspective: 1000px;
+}
+
+.reason-card {
+  display: grid;
+  width: 100%;
+  min-height: 220px;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reason-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.reason-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.75rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.reason-front {
+  background: var(--glass-bg);
+}
+
+.reason-back {
+  background: linear-gradient(145deg, var(--color-wine), #8a2c55);
+  box-shadow: var(--glow-rose);
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-style: italic;
+  transform: rotateY(180deg);
+}
+
+.reason-icon {
+  font-size: 2.5rem;
+}
+
+.reason-title {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+}
+
+.reason-hint,
+.reasons-count {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.heart-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.heart-burst span {
+  position: absolute;
+  color: var(--color-rose);
+  font-size: 1.25rem;
+  opacity: 0;
+  animation: burst 1s ease-out forwards;
+}
+
+.reasons-footer {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.secret-message {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-style: italic;
+  animation: secret-in 1.2s ease both;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1.3);
+  }
+}
+
+@keyframes secret-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reason-card {
+    transition: none;
+  }
+
+  .heart-burst {
+    display: none;
+  }
+
+  .secret-message {
+    animation: none;
+  }
+}

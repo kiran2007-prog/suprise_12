@@ -1,0 +1,25 @@
+:root {
+  --color-bg: #14060f;
+  --color-bg-soft: #240b1c;
+  --color-wine: #5c1a3b;
+  --color-rose: #e8718d;
+  --color-blush: #f6c1cc;
+  --color-gold: #e6c08f;
+  --color-text: #fbeef1;
+  --color-text-muted: #c9a9b4;
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --gradient-bg: radial-gradient(circle at 20% 10%, #4a1535 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, #3b1030 0%, transparent 45%),
+    linear-gradient(180deg, var(--color-bg), var(--color-bg-soft));
+
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glow-rose: 0 0 40px rgba(232, 113, 141, 0.25);
+
+  --radius: 24px;
+  --section-space: clamp(4rem, 10vw, 8rem);
+  --transition: 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
